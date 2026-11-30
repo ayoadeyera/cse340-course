@@ -3,10 +3,8 @@ import express from 'express';
 import { showHomePage } from './controllers/index.js';
 import { showOrganizationsPage, showOrganizationDetailsPage, processNewOrganizationForm, showNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm } from './controllers/organizations.js';
 import { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm } from './controllers/projects.js';
-import { showCategoriesPage, showCategoryDetailsPage } from './controllers/categories.js';
+import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm } from './controllers/categories.js';
 import { testErrorPage } from './controllers/errors.js';
-
-
 
 const router = express.Router();
 
@@ -28,9 +26,12 @@ router.post('/edit-organization/:id', organizationValidation, processEditOrganiz
 router.get('/edit-organization/:id', showEditOrganizationForm);
 // Route for new project page
 router.get('/new-project', showNewProjectForm);
-
 // Route to handle new project form submission
 router.post('/new-project', processNewProjectForm);
+// Routes to handle the assign categories to project form
+router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', processAssignCategoriesForm);
+
 
 // error-handling routes
 router.get('/test-error', testErrorPage);

@@ -18,9 +18,14 @@
             <p><strong>Location:</strong>
                 <%= project.location %>
             </p>
-            
+
 
             <h3>Categories</h3>
+            <p>
+                <a href="/assign-categories/<%= project.project_id %>">
+                    Edit Categories
+                </a>
+            </p>
             <ul>
                 <% categories.forEach(category=> { %>
                     <li>
@@ -34,7 +39,7 @@
             <a href="/organization/<%= project.organization_id %>">
                 <%= project.organization_name %>
             </a>
-            
+
         </article>
     </main>
     <%- include('partials/footer') %>
