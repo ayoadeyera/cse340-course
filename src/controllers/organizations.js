@@ -41,7 +41,7 @@ const showOrganizationDetailsPage = async (req, res) => {
     const projects = await getProjectsByOrganizationId(organizationId);
     const title = 'Organization Details';
 
-    res.render('organization', {title, organizationDetails, projects});
+    res.render('organization', { title, organizationDetails, projects });
 };
 
 const showNewOrganizationForm = async (req, res) => {
@@ -72,5 +72,70 @@ const processNewOrganizationForm = async (req, res) => {
     res.redirect(`/organization/${organizationId}`);
 };
 
+const showEditOrganizationForm = async (req, res, next) => {
+    const organizationId = Number(req.params.id);
+
+    // Reject anything that isn't a valid database integer ID
+    if (
+        !Number.isInteger(organizationId) ||
+        organizationId <= 0 ||
+        organizationId > 2147483647
+    ) {
+        const err = new Error('Organization Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const organizationDetails = await getOrganizationDetails(organizationId);
+
+    // If no organization has this ID, send a 404 to the error handler
+    if (!organizationDetails) {
+        const err = new Error('Organization Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const title = 'Edit Organization';
+
+    res.render('edit-organization', { title, organizationDetails });
+};
+
+
+const processEditOrganizationForm = async (req, res, next) => {
+    const organizationId = Number(req.params.id);
+
+    // Reject anything that isn't a valid database integer ID
+    if (
+        !Number.isInteger(organizationId) ||
+        organizationId <= 0 ||
+        organizationId > 2147483647
+    ) {
+        const err = new Error('Organization Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    // Check for validation errors
+    const results = validationResult(req);
+    if (!results.isEmpty()) {
+        // Validation failed - flash each error message
+        results.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        // Redirect back to the edit form for this organization
+        return res.redirect(`/edit-organization/${organizationId}`);
+    }
+
+    const { name, description, contactEmail, logoFilename } = req.body;
+
+    await updateOrganization(organizationId, name, description, contactEmail, logoFilename);
+
+    // Set a success flash message
+    req.flash('success', 'Organization updated successfully!');
+
+    res.redirect(`/organization/${organizationId}`);
+};
+
 // Export any controller functions
-export { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation };
+export { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm };
