@@ -70,14 +70,14 @@ const showNewProjectForm = async (req, res) => {
 
 const processNewProjectForm = async (req, res) => {
 
-    // Check for validation errors
+  
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
         errors.array().forEach(error => req.flash('error', error.msg));
         return res.redirect('/new-project');
     }
-    // Extract form data from req.body
+    
     const { title, description, location, date, organizationId } = req.body;
 
     try {

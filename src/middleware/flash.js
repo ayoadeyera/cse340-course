@@ -1,26 +1,7 @@
 
-/**
- * Flash Message Middleware
- * 
- * Provides temporary message storage that survives redirects but is consumed on render.
- * Messages are stored in the session and organized by type (success, error, warning, info).
- * 
- * Usage in controllers:
- *   req.flash('success', 'Message text')  // Store a message
- *   req.flash('error')                    // Get all error messages
- *   req.flash()                           // Get all messages (all types)
- */
 
-/**
- * Initialize flash message storage and provide access methods
- */
 const flashMiddleware = (req, res, next) => {
-    /**
-     * The flash function handles both setting and getting messages
-     * - Called with 2 args (type, message): stores a new message
-     * - Called with 1 arg (type): retrieves and clears messages of that type
-     * - Called with 0 args: retrieves and clears all messages
-     */
+    
     req.flash = function(type, message) {
         // Initialize flash storage if it doesn't exist
         if (!req.session.flash) {

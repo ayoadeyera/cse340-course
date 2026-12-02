@@ -1,11 +1,4 @@
-/*
-  CSE 340 Service Network — main stylesheet
-  ------------------------------------------
-  Design idea: this is a NETWORK connecting volunteers to organizations
-  and projects, so the visual language leans into that: a bold indigo
-  brand color, and category/organization content styled as connected
-  "nodes" (colored accent bars) instead of generic shadowed cards.
-*/
+
 
 /* ---------- Design tokens ---------- */
 :root {
@@ -180,8 +173,6 @@ button:focus-visible {
 
 /*
   ---------- Organizations & Projects: "network node" list ----------
-  These selectors match the class tokens generated from the page titles:
-  "Our Partner Organizations" and "Service Projects".
 */
 body.page-our.partner.organizations .page-content ul,
 body.page-service.projects .page-content ul {
@@ -203,7 +194,7 @@ body.page-service.projects .page-content li {
   overflow-wrap: anywhere;
 }
 
-/* Cycle accent colors so the list reads as a varied network, not a stack of clones */
+/* Cycle accent colors */
 body.page-our.partner.organizations .page-content li:nth-child(3n + 2),
 body.page-service.projects .page-content li:nth-child(3n + 2) {
   border-left-color: var(--amber);
@@ -255,10 +246,10 @@ body.page-service.categories .page-content li {
 
 body.page-service.categories .page-content li:nth-child(1) { background: var(--green); }  /* Environmental */
 body.page-service.categories .page-content li:nth-child(3) { background: var(--amber); color: var(--ink); } /* Community Service */
-body.page-service.categories .page-content li:nth-child(4) { background: var(--coral); } /* Health and Wellness */
+body.page-service.categories .page-content li:nth-child(4) { background: var(--coral); }
 
 /* ---------- Footer ---------- */
-/* Kept quiet on purpose — the header carries the bold color, not every element */
+
 footer {
   border-top: 1px solid var(--line);
   padding-block: 1.5rem;

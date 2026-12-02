@@ -1,11 +1,10 @@
 // Import any needed model functions
 import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
 import { getProjectsByOrganizationId } from '../models/projects.js';
-import { createOrganization, updateOrganization, processEditOrganizationForm } from '../models/organizations.js';
+import { createOrganization, updateOrganization } from '../models/organizations.js';
 import { body, validationResult } from 'express-validator';
 
-// Define validation and sanitization rules for organization form
-// Define validation rules for organization form
+
 const organizationValidation = [
     body('name')
         .trim()
