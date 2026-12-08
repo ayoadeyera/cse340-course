@@ -78,7 +78,7 @@ const requireLogin = (req, res, next) => {
 const requireRole = (role, redirectPath = '/') => (req, res, next) => {
     if (!req.session || !req.session.user) {
         req.flash('error', 'You must be logged in to access this page.');
-        return res.redirect('/login');   // was: redirectPath
+        return res.redirect('/login');   
     }
 
     if (req.session.user.role_name !== role) {
