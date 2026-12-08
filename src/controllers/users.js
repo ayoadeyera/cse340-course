@@ -14,7 +14,7 @@ const processUserRegistrationForm = async (req, res) => {
         const passwordHash = await bcrypt.hash(password, salt);
 
         // Create the user in the database
-        const userId = await createUser(name, email, passwordHash);
+        await createUser(name, email, passwordHash);
 
         // Redirect to the home page after successful registration
         req.flash('success', 'Registration successful! Please log in.');
@@ -78,7 +78,7 @@ const requireLogin = (req, res, next) => {
 const requireRole = (role, redirectPath = '/') => (req, res, next) => {
     if (!req.session || !req.session.user) {
         req.flash('error', 'You must be logged in to access this page.');
-        return res.redirect('/login');   
+        return res.redirect('/login');
     }
 
     if (req.session.user.role_name !== role) {
