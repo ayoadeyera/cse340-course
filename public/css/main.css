@@ -327,3 +327,64 @@ footer p {
     background-color: #d1ecf1;
     border-color: #bee5eb;
 }
+
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-block: 1.5rem;
+}
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--indigo);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+tbody tr:nth-child(even) { background: var(--paper); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- Forms ---------- */
+form { max-width: 28rem; margin-block: 1.5rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-raised);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 3px solid var(--amber);
+  outline-offset: 1px;
+}
+form button[type="submit"] {
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--indigo);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+form button[type="submit"]:hover { filter: brightness(1.15); }
