@@ -21,29 +21,31 @@
 
 
             <h3>Categories</h3>
-            <p>
-                <a href="/assign-categories/<%= project.project_id %>">
-                    Edit Categories
-                </a>
-            </p>
-            <ul>
-                <% categories.forEach(category=> { %>
-                    <li>
-                        <a href="/category/<%= category.category_id %>">
-                            <%= category.name %>
-                        </a>
-                    </li>
-                    <% }); %>
-            </ul>
-            <strong>Partner organization:</strong>
-            <a href="/organization/<%= project.organization_id %>">
-                <%= project.organization_name %>
-            </a>
-            <p>
-                <% if (user && user.role_name==='admin' ) { %>
-                    <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
-                    <% } %>
-            </p>
+            <% if (user && user.role_name==='admin' ) { %>
+                <p>
+                    <a href="/assign-categories/<%= project.project_id %>">
+                        Edit Categories
+                    </a>
+                </p>
+                <% } %>
+                    <ul>
+                        <% categories.forEach(category=> { %>
+                            <li>
+                                <a href="/category/<%= category.category_id %>">
+                                    <%= category.name %>
+                                </a>
+                            </li>
+                            <% }); %>
+                    </ul>
+                    <strong>Partner organization:</strong>
+                    <a href="/organization/<%= project.organization_id %>">
+                        <%= project.organization_name %>
+                    </a>
+                    <p>
+                        <% if (user && user.role_name==='admin' ) { %>
+                            <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
+                            <% } %>
+                    </p>
         </article>
     </main>
     <%- include('partials/footer') %>
