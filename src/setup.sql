@@ -171,3 +171,13 @@ SET role_id = (
     WHERE role_name = 'admin'
 )
 WHERE email = 'admin@example.com';
+
+
+-- Track which users volunteer for which projects
+CREATE TABLE project_volunteers (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    PRIMARY KEY (user_id, project_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (project_id) REFERENCES projects(project_id) ON DELETE CASCADE
+);
