@@ -190,6 +190,13 @@ const processEditProjectForm = async (req, res, next) => {
 const volunteerForProject = async (req, res) => {
     const projectId = Number(req.params.projectId);
 
+    const project = await getProjectDetails(projectId);
+
+    if (!project) {
+        req.flash('error', 'That project does not exist.');
+        return res.redirect('/projects');
+    }
+
     await addVolunteerToProject(req.session.user.user_id, projectId);
     req.flash('success', 'You signed up to volunteer for this project.');
     res.redirect(`/project/${projectId}`);
